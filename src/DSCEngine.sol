@@ -1,11 +1,11 @@
 //SPDX-License-Identifier: MIT
 pragma solidity ^0.8.25;
 
-import {DecentralizedStableCoin} from "./DecentralizedStableCoin.sol";
-import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
-import {IERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
-import {AggregatorV3Interface} from "@chainlink/contracts/src/v0.8/shared/interfaces/AggregatorV3Interface.sol";
-import {OracleLib} from "./library/Oracle.sol";
+import { DecentralizedStableCoin } from "./DecentralizedStableCoin.sol";
+import { ReentrancyGuard } from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
+import { IERC20 } from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+import { AggregatorV3Interface } from "@chainlink/contracts/src/v0.8/shared/interfaces/AggregatorV3Interface.sol";
+import { OracleLib } from "./library/Oracle.sol";
 
 contract DSCEngine is ReentrancyGuard {
     //////////////////
@@ -37,7 +37,8 @@ contract DSCEngine is ReentrancyGuard {
     uint256 private constant LIQUIDATION_BONUS = 10; // 10%
     uint256 private constant LIQUIDATION_BONUS_PRECISION = 100;
     mapping(address token => address priceFeed) s_priceFeeds; // token address -> price feed address
-    mapping(address user => mapping(address token => uint256 amount)) s_collateralDeposited; // user address -> (token address -> amount)
+    mapping(address user => mapping(address token => uint256 amount)) s_collateralDeposited; // user address -> (token
+        // address -> amount)
     mapping(address user => uint256 amountDscMinted) s_dscMinted; // user address -> amount of DSC minted
     DecentralizedStableCoin private immutable i_dsc;
     address[] private s_collateralTokens;
@@ -85,7 +86,9 @@ contract DSCEngine is ReentrancyGuard {
         address tokenCollateralAddress,
         uint256 amountCollateral,
         uint256 amountDscToMint
-    ) external {
+    )
+        external
+    {
         // Function implementation
         depositCollateral(tokenCollateralAddress, amountCollateral);
         mintDSC(amountDscToMint);
@@ -95,7 +98,10 @@ contract DSCEngine is ReentrancyGuard {
     * @param amountCollateral The amount of collateral to deposit
     */
 
-    function depositCollateral(address tokenCollateralAddress, uint256 amountCollateral)
+    function depositCollateral(
+        address tokenCollateralAddress,
+        uint256 amountCollateral
+    )
         public
         moreThanZero(amountCollateral)
         isAllowedToken(tokenCollateralAddress)
@@ -109,14 +115,21 @@ contract DSCEngine is ReentrancyGuard {
         }
     }
 
-    function reedemCollateralForDsc(address tokenCollateralAddress, uint256 amountCollateral, uint256 amountDscToBurn)
+    function reedemCollateralForDsc(
+        address tokenCollateralAddress,
+        uint256 amountCollateral,
+        uint256 amountDscToBurn
+    )
         external
     {
         burnDSC(amountDscToBurn);
         reedemCollateral(tokenCollateralAddress, amountCollateral);
     }
 
-    function reedemCollateral(address tokenCollateralAddress, uint256 amountCollateral)
+    function reedemCollateral(
+        address tokenCollateralAddress,
+        uint256 amountCollateral
+    )
         public
         moreThanZero(amountCollateral)
         nonReentrant
@@ -140,7 +153,11 @@ contract DSCEngine is ReentrancyGuard {
         _revertIfHealthFactorIsBroken(msg.sender); // I don't know if this line is necessary and if it will ever hit ...
     }
 
-    function liquidate(address collateralAddress, address user, uint256 debtToCover)
+    function liquidate(
+        address collateralAddress,
+        address user,
+        uint256 debtToCover
+    )
         external
         moreThanZero(debtToCover)
         nonReentrant
@@ -181,7 +198,12 @@ contract DSCEngine is ReentrancyGuard {
         i_dsc.burn(amountDscToBurn);
     }
 
-    function _redeemeCollateral(address from, address to, address _tokenCollateralAddress, uint256 _amountCollateral)
+    function _redeemeCollateral(
+        address from,
+        address to,
+        address _tokenCollateralAddress,
+        uint256 _amountCollateral
+    )
         private
     {
         // Function implementation

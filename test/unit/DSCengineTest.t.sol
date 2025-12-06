@@ -1,13 +1,13 @@
 //SPDX-License-Identifier: MIT
 pragma solidity ^0.8.25;
 
-import {Test} from "forge-std/Test.sol";
-import {DSCEngine} from "../../src/DSCEngine.sol";
-import {DecentralizedStableCoin} from "../../src/DecentralizedStableCoin.sol";
-import {HelperConfig} from "../../script/HelperConfig.s.sol";
-import {DeployDSC} from "../../script/DeployDSC.s.sol";
-import {IERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
-import {ERC20Mock} from
+import { Test } from "forge-std/Test.sol";
+import { DSCEngine } from "../../src/DSCEngine.sol";
+import { DecentralizedStableCoin } from "../../src/DecentralizedStableCoin.sol";
+import { HelperConfig } from "../../script/HelperConfig.s.sol";
+import { DeployDSC } from "../../script/DeployDSC.s.sol";
+import { IERC20 } from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+import { ERC20Mock } from
     "@chainlink/contracts/src/v0.8/vendor/openzeppelin-solidity/v4.8.3/contracts/mocks/ERC20Mock.sol";
 
 contract DSCengineTest is Test {
@@ -72,7 +72,7 @@ contract DSCengineTest is Test {
         // Arrange
         uint256 amount = 15e18; // 15 ETH
         // 15 ETH * 2000 USD/ETH = 30,000 USD
-        uint256 expectedUsd = 30000e18;
+        uint256 expectedUsd = 30_000e18;
         // Act
         uint256 usdValue = dscEngine.getUsdValue(weth, amount); // ETH address
         // Assert

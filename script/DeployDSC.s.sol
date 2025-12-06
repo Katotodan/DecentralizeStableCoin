@@ -1,10 +1,10 @@
 //SPDX-License-Identifier: MIT
 pragma solidity ^0.8.25;
 
-import {DSCEngine} from "../src/DSCEngine.sol";
-import {DecentralizedStableCoin} from "../src/DecentralizedStableCoin.sol";
-import {Script} from "forge-std/Script.sol";
-import {HelperConfig} from "./HelperConfig.s.sol";
+import { DSCEngine } from "../src/DSCEngine.sol";
+import { DecentralizedStableCoin } from "../src/DecentralizedStableCoin.sol";
+import { Script } from "forge-std/Script.sol";
+import { HelperConfig } from "./HelperConfig.s.sol";
 
 contract DeployDSC is Script {
     address[] public tokenAddresses;
